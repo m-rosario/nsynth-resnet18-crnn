@@ -29,7 +29,7 @@ CACHE_SEARCH_ROOTS: Tuple[Path, ...] = tuple(
 )
 
 # Direct download link to the pre-trained ResNet18CRNNEnsemble checkpoint on Google Drive
-PRETRAINED_MODEL_ID = "1HydQG7xuQG_vikqXVqua_fj5ATQUjfus"
+PRETRAINED_MODEL_ID = "14oHs_jf9YwRnmCIrF-z3lL3XrmXxMiWG"
 PRETRAINED_MODEL_URL = (
     f"https://drive.google.com/uc?export=download&id={PRETRAINED_MODEL_ID}"
 )
