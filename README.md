@@ -116,10 +116,10 @@ pip install -r requirements.txt
 
 ## 4. Pre-Trained Model Link
 
-* **Direct Download (Google Drive, web browser):** [`nsynth_resnet18_crnn_best.pt` (`158.8 MiB`)](https://drive.google.com/uc?export=download&id=1HydQG7xuQG_vikqXVqua_fj5ATQUjfus)
+* **Direct Download (Google Drive, web browser):** [`nsynth_resnet18_crnn_best.pt` (`158.8 MiB`)](https://drive.google.com/uc?export=download&id=14oHs_jf9YwRnmCIrF-z3lL3XrmXxMiWG)
 * **CLI Download via `gdown` (installed via `requirements.txt`):**
   ```bash
-  gdown 1HydQG7xuQG_vikqXVqua_fj5ATQUjfus -O checkpoints/nsynth_resnet18_crnn_best.pt
+  gdown 14oHs_jf9YwRnmCIrF-z3lL3XrmXxMiWG -O checkpoints/nsynth_resnet18_crnn_best.pt
   ```
   *(Note: Avoid direct `curl`/`wget` on >100 MB Google Drive links because Drive returns an HTML virus-scan confirmation page instead of the binary weights; `gdown` handles confirmation automatically and `load_pretrained_bundle()` validates file size/HTML headers plus checkpoint `dsp_config` & `model_config` compatibility before loading.)*
 
