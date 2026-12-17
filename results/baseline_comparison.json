@@ -1,0 +1,353 @@
+{
+  "seed": 42,
+  "train_clips": 20000,
+  "valid_clips": 12678,
+  "test_clips": 4096,
+  "elapsed_sec": 105.83,
+  "baselines": {
+    "uniform_random_guessing": {
+      "family": "Analytical Reference",
+      "input_features": "None (uniform 1/10 prior)",
+      "valid": {
+        "n_clips": 12678,
+        "top1_acc": 0.1,
+        "balanced_acc": 0.1,
+        "macro_f1": 0.09058458858550333
+      },
+      "test": {
+        "n_clips": 4096,
+        "top1_acc": 0.1,
+        "balanced_acc": 0.1,
+        "macro_f1": 0.09139343399084136
+      }
+    },
+    "logreg_pooled_mel": {
+      "family": "Classical Linear Model (StandardScaler + Multinomial LogisticRegression)",
+      "input_features": "256-D [temporal_mean(128), temporal_std(128)] peak-norm Log-Mel",
+      "train_clips": 20000,
+      "fit_sec": 27.04,
+      "n_iter": 610,
+      "max_iter": 2000,
+      "converged": true,
+      "valid": {
+        "n_clips": 12678,
+        "top1_acc": 0.4137087868749014,
+        "balanced_acc": 0.443497518077825,
+        "macro_f1": 0.4019527928130141,
+        "weighted_f1": 0.42454250368757135,
+        "iid_binomial_se": 0.004373999121872519,
+        "iid_binomial_95ci": [
+          0.40513590612762146,
+          0.4222816676221814
+        ],
+        "n_instruments": 53,
+        "macro_instrument_acc": 0.4459679406545791,
+        "instrument_acc_std": 0.31595276755835755,
+        "instrument_acc_min": 0.0,
+        "instrument_acc_max": 1.0,
+        "cluster_bootstrap_resamples": 10000,
+        "cluster_bootstrap_95ci": {
+          "top1_acc": [
+            0.33125308382503044,
+            0.5011480328870279
+          ],
+          "balanced_acc": [
+            0.35955492831185765,
+            0.548157365366511
+          ],
+          "macro_f1": [
+            0.31213555632376205,
+            0.4799336134545839
+          ]
+        },
+        "stratified_cluster_bootstrap_95ci": {
+          "top1_acc": [
+            0.33430912300633736,
+            0.4962516823456198
+          ],
+          "balanced_acc": [
+            0.37147745480476213,
+            0.5380132687026083
+          ],
+          "macro_f1": [
+            0.3248848104764681,
+            0.47720204105362884
+          ]
+        }
+      },
+      "test": {
+        "n_clips": 4096,
+        "top1_acc": 0.4208984375,
+        "balanced_acc": 0.44179201085658965,
+        "macro_f1": 0.4055115801392752,
+        "weighted_f1": 0.43243411571009654,
+        "iid_binomial_se": 0.007714113973554381,
+        "iid_binomial_95ci": [
+          0.4057790519391962,
+          0.4360178230608038
+        ],
+        "n_instruments": 53,
+        "macro_instrument_acc": 0.45928277916173077,
+        "instrument_acc_std": 0.32136694556274337,
+        "instrument_acc_min": 0.0,
+        "instrument_acc_max": 1.0,
+        "cluster_bootstrap_resamples": 10000,
+        "cluster_bootstrap_95ci": {
+          "top1_acc": [
+            0.3391798069706364,
+            0.5067719601148398
+          ],
+          "balanced_acc": [
+            0.35926912967998736,
+            0.5519925480315774
+          ],
+          "macro_f1": [
+            0.31506346048986733,
+            0.48481020264836444
+          ]
+        },
+        "stratified_cluster_bootstrap_95ci": {
+          "top1_acc": [
+            0.34210526315789475,
+            0.5033771890652128
+          ],
+          "balanced_acc": [
+            0.3729968292969212,
+            0.5414965620129943
+          ],
+          "macro_f1": [
+            0.32650333423766736,
+            0.4818175023829894
+          ]
+        }
+      },
+      "paired_ensemble_minus_baseline": {
+        "valid": {
+          "n_instruments": 53,
+          "n_resamples": 10000,
+          "top1_acc_diff": 0.3603091970342325,
+          "top1_acc_diff_95ci": [
+            0.26985001814270393,
+            0.45172759750183217
+          ],
+          "prob_a_gt_b_top1": 1.0,
+          "macro_f1_diff": 0.3700090590351933,
+          "macro_f1_diff_95ci": [
+            0.279761982619127,
+            0.453468248906891
+          ],
+          "prob_a_gt_b_macro_f1": 1.0,
+          "stratified_top1_acc_diff_95ci": [
+            0.27504031825921404,
+            0.4409989257719705
+          ],
+          "stratified_prob_a_gt_b_top1": 1.0,
+          "stratified_macro_f1_diff_95ci": [
+            0.29705882468965267,
+            0.4475982513590158
+          ],
+          "stratified_prob_a_gt_b_macro_f1": 1.0
+        },
+        "test": {
+          "n_instruments": 53,
+          "n_resamples": 10000,
+          "top1_acc_diff": 0.364990234375,
+          "top1_acc_diff_95ci": [
+            0.2749023275133068,
+            0.45591946130854977
+          ],
+          "prob_a_gt_b_top1": 1.0,
+          "macro_f1_diff": 0.3783597835309433,
+          "macro_f1_diff_95ci": [
+            0.27961248129757343,
+            0.4601359690067361
+          ],
+          "prob_a_gt_b_macro_f1": 1.0,
+          "stratified_top1_acc_diff_95ci": [
+            0.2809708984059041,
+            0.4464819549801473
+          ],
+          "stratified_prob_a_gt_b_top1": 1.0,
+          "stratified_macro_f1_diff_95ci": [
+            0.2986656333647867,
+            0.4548665336317833
+          ],
+          "stratified_prob_a_gt_b_macro_f1": 1.0
+        }
+      }
+    },
+    "mlp_pooled_mel": {
+      "family": "Shallow Neural Network (StandardScaler + 2-Layer MLP [256, 128])",
+      "input_features": "256-D [temporal_mean(128), temporal_std(128)] peak-norm Log-Mel",
+      "train_clips": 20000,
+      "fit_sec": 68.55,
+      "n_iter": 37,
+      "max_iter": 100,
+      "converged": true,
+      "valid": {
+        "n_clips": 12678,
+        "top1_acc": 0.5946521533364884,
+        "balanced_acc": 0.6155741809170248,
+        "macro_f1": 0.5911240150593391,
+        "weighted_f1": 0.597104108626257,
+        "iid_binomial_se": 0.004360337032118265,
+        "iid_binomial_95ci": [
+          0.5861060497930802,
+          0.6031982568798965
+        ],
+        "n_instruments": 53,
+        "macro_instrument_acc": 0.6345236477654086,
+        "instrument_acc_std": 0.32520366997978856,
+        "instrument_acc_min": 0.0,
+        "instrument_acc_max": 1.0,
+        "cluster_bootstrap_resamples": 10000,
+        "cluster_bootstrap_95ci": {
+          "top1_acc": [
+            0.5026380381222114,
+            0.6859646208585876
+          ],
+          "balanced_acc": [
+            0.5362181656395263,
+            0.7187027382117145
+          ],
+          "macro_f1": [
+            0.48385667337188987,
+            0.6804754718661307
+          ]
+        },
+        "stratified_cluster_bootstrap_95ci": {
+          "top1_acc": [
+            0.5049194178228602,
+            0.684392811167454
+          ],
+          "balanced_acc": [
+            0.5480131545415641,
+            0.7099873599845901
+          ],
+          "macro_f1": [
+            0.5009291922237771,
+            0.6802576042117994
+          ]
+        }
+      },
+      "test": {
+        "n_clips": 4096,
+        "top1_acc": 0.598876953125,
+        "balanced_acc": 0.6216365319519974,
+        "macro_f1": 0.600486313766462,
+        "weighted_f1": 0.6024381358225168,
+        "iid_binomial_se": 0.007658216395131906,
+        "iid_binomial_95ci": [
+          0.5838671248047274,
+          0.6138867814452726
+        ],
+        "n_instruments": 53,
+        "macro_instrument_acc": 0.6420473485491386,
+        "instrument_acc_std": 0.32902131818835095,
+        "instrument_acc_min": 0.0,
+        "instrument_acc_max": 1.0,
+        "cluster_bootstrap_resamples": 10000,
+        "cluster_bootstrap_95ci": {
+          "top1_acc": [
+            0.5088352526695701,
+            0.6889014736440809
+          ],
+          "balanced_acc": [
+            0.5441026488971372,
+            0.7259680170238973
+          ],
+          "macro_f1": [
+            0.4925991472340241,
+            0.6881671621114476
+          ]
+        },
+        "stratified_cluster_bootstrap_95ci": {
+          "top1_acc": [
+            0.5127401283007771,
+            0.6873434843380097
+          ],
+          "balanced_acc": [
+            0.5552491501737573,
+            0.7168979328639465
+          ],
+          "macro_f1": [
+            0.5093133538092813,
+            0.6873402410291358
+          ]
+        }
+      },
+      "paired_ensemble_minus_baseline": {
+        "valid": {
+          "n_instruments": 53,
+          "n_resamples": 10000,
+          "top1_acc_diff": 0.17936583057264555,
+          "top1_acc_diff_95ci": [
+            0.10824843251086255,
+            0.2518997037443284
+          ],
+          "prob_a_gt_b_top1": 1.0,
+          "macro_f1_diff": 0.18083783678886833,
+          "macro_f1_diff_95ci": [
+            0.11798680415103602,
+            0.24457028001772066
+          ],
+          "prob_a_gt_b_macro_f1": 1.0,
+          "stratified_top1_acc_diff_95ci": [
+            0.10879232572790956,
+            0.2482184502835311
+          ],
+          "stratified_prob_a_gt_b_top1": 1.0,
+          "stratified_macro_f1_diff_95ci": [
+            0.12540153671146112,
+            0.23588750162482758
+          ],
+          "stratified_prob_a_gt_b_macro_f1": 1.0
+        },
+        "test": {
+          "n_instruments": 53,
+          "n_resamples": 10000,
+          "top1_acc_diff": 0.18701171875,
+          "top1_acc_diff_95ci": [
+            0.11500723473001752,
+            0.260181924403395
+          ],
+          "prob_a_gt_b_top1": 1.0,
+          "macro_f1_diff": 0.18338504990375648,
+          "macro_f1_diff_95ci": [
+            0.11533445645720991,
+            0.24691734612722066
+          ],
+          "prob_a_gt_b_macro_f1": 1.0,
+          "stratified_top1_acc_diff_95ci": [
+            0.11568619839240045,
+            0.2566148711229805
+          ],
+          "stratified_prob_a_gt_b_top1": 1.0,
+          "stratified_macro_f1_diff_95ci": [
+            0.12362540449824119,
+            0.23943965292047173
+          ],
+          "stratified_prob_a_gt_b_macro_f1": 1.0
+        }
+      }
+    }
+  },
+  "reference_comparators": {
+    "literature_ramires_serra_2019": {
+      "description": "Audio-Effects Augmented CNN (Ramires & Serra, 2019; trained/evaluated over 11 families incl. synth_lead on 578k augmented clips \u2014 not strictly 10-way restricted)",
+      "reported_test_top1_acc": 0.747
+    },
+    "literature_grollmisch_cano_2021_sup_20pct": {
+      "description": "Supervised CNN420 (20% class-balanced subset \u2248 17.6k clips; Grollmisch & Cano, 2021)",
+      "reported_test_top1_acc": 0.752
+    },
+    "literature_grollmisch_cano_2021_sup_full": {
+      "description": "Supervised CNN420 (Full 284k active clips; Grollmisch & Cano, 2021)",
+      "reported_test_top1_acc": 0.771
+    },
+    "literature_grollmisch_cano_2021_fixmatch": {
+      "description": "FixMatch SSL CNN420 (17.6k labeled + 284k unlabeled; Grollmisch & Cano, 2021)",
+      "reported_test_top1_acc": 0.774
+    }
+  }
+}

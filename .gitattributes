@@ -1,0 +1,13 @@
+# Enforce consistent LF line endings across macOS, Linux, and Windows contributors
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.ipynb text eol=lf
+*.wav binary
+*.png binary
+*.npy binary
+*.npz binary
+*.pt binary

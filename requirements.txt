@@ -1,0 +1,33 @@
+# Musical Instrument Family Classification on NSynth (ResNet18CRNN)
+# Author: Miguel Rosario
+#
+# IMPORTANT: Install PyTorch FIRST (before running `pip install -r requirements.txt`) so pip
+# selects the right accelerator wheel for your platform:
+#   NVIDIA GPU (Windows / Linux, CUDA 12.6):
+#     pip install "torch>=2.3.0,<3.0.0" --index-url https://download.pytorch.org/whl/cu126
+#   CPU-only (Windows / Linux; avoids multi-GB CUDA wheels):
+#     pip install "torch>=2.3.0,<3.0.0" --index-url https://download.pytorch.org/whl/cpu
+#   macOS Apple Silicon (Metal / MPS):
+#     pip install "torch>=2.3.0,<3.0.0"
+# Then install the remaining dependencies:
+#   pip install -r requirements.txt
+
+# Core ML, DSP, evaluation & download stack
+torch>=2.3.0,<3.0.0
+numpy>=1.26.0,<3.0.0
+pandas>=2.1.0,<4.0.0
+scipy>=1.11.0,<2.0.0
+scikit-learn>=1.4.0,<2.0.0
+matplotlib>=3.8.0,<4.0.0
+tqdm>=4.66.0,<5.0.0
+gdown>=5.1.0,<6.0.0
+
+# Automated tests & interactive notebooks
+pytest>=8.0.0,<10.0.0
+jupyterlab>=4.1.0,<5.0.0
+ipykernel>=6.29.0,<8.0.0
+
+# Tested reference environments (Python 3.12 with torch>=2.3.0,<3.0.0):
+#   Training (Windows 11, RTX 3060): torch==2.14.1+cu126, numpy==2.5.5, pandas==3.0.6,
+#   scipy==1.18.1, scikit-learn==1.9.1, matplotlib==3.11.2, tqdm==4.70.1, jupyterlab==4.6.4
+#   Verified on macOS Apple Silicon (MPS) and Linux CPU (torch==2.16.0+cpu) with pytest 9.2.0.

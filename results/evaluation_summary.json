@@ -1,0 +1,860 @@
+{
+  "model_name": "ResNet18CRNNEnsemble",
+  "num_estimators": 3,
+  "seed": 42,
+  "best_epoch": 21,
+  "estimator_best_epochs": [
+    17,
+    21,
+    22
+  ],
+  "clips_per_family": 2000,
+  "train_clips": 20000,
+  "valid_clips": 12678,
+  "test_clips": 4096,
+  "in_channels": 5,
+  "channels": [
+    "peak_norm_mel_db",
+    "fixed_floor_crest_mel_db",
+    "temporal_delta_t",
+    "spectral_delta_f",
+    "mel_freq_coord"
+  ],
+  "stage_channels": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "trainable_params_per_estimator": 13852619,
+  "trainable_params": 41557857,
+  "practical_target_top1_acc": 0.7,
+  "practical_target_met": true,
+  "target_test_top1_acc": 0.78,
+  "target_met": true,
+  "valid_loss": 0.7814494843531113,
+  "valid_top1_acc": 0.7740179839091339,
+  "valid_balanced_acc": 0.8080988939686324,
+  "valid_macro_f1": 0.7719618518482074,
+  "valid_weighted_f1": 0.7744088937981048,
+  "test_loss": 0.7565450351685286,
+  "test_top1_acc": 0.785888671875,
+  "test_balanced_acc": 0.8180699422760961,
+  "test_macro_f1": 0.7838713636702185,
+  "test_weighted_f1": 0.7859112385810908,
+  "test_iid_binomial_se": 0.006409444083564425,
+  "test_iid_binomial_95ci": [
+    0.7733263923102904,
+    0.7984509514397096
+  ],
+  "valid_macro_instrument_acc": 0.8112423405565679,
+  "valid_cluster_bootstrap_95ci": {
+    "top1_acc": [
+      0.6747951466571503,
+      0.8656459167505559
+    ],
+    "balanced_acc": [
+      0.7238243179131894,
+      0.8976155613401384
+    ],
+    "macro_f1": [
+      0.6453853394424505,
+      0.8704711072413114
+    ]
+  },
+  "valid_stratified_cluster_bootstrap_95ci": {
+    "top1_acc": [
+      0.6763022975267254,
+      0.8614154489314283
+    ],
+    "balanced_acc": [
+      0.739373029199285,
+      0.8913095030543327
+    ],
+    "macro_f1": [
+      0.6683606246643767,
+      0.8687256221716354
+    ]
+  },
+  "n_eval_instruments": 53,
+  "test_macro_instrument_acc": 0.8136628093033885,
+  "test_instrument_acc_std": 0.30883155708701276,
+  "test_cluster_bootstrap_resamples": 10000,
+  "test_cluster_bootstrap_95ci": {
+    "top1_acc": [
+      0.6880824093143884,
+      0.8756747333717191
+    ],
+    "balanced_acc": [
+      0.7310527771201931,
+      0.9023126753514555
+    ],
+    "macro_f1": [
+      0.6532419766342095,
+      0.8764487719988903
+    ]
+  },
+  "test_stratified_cluster_bootstrap_95ci": {
+    "top1_acc": [
+      0.6900935846714437,
+      0.8720460965785661
+    ],
+    "balanced_acc": [
+      0.7479187098412029,
+      0.8975642589229219
+    ],
+    "macro_f1": [
+      0.6765134128521721,
+      0.8766688401166024
+    ]
+  },
+  "estimator_test_accs": [
+    0.768066,
+    0.780518,
+    0.775635
+  ],
+  "estimator_test_macro_f1s": [
+    0.769923,
+    0.777758,
+    0.77103
+  ],
+  "per_family_test_f1": {
+    "bass": 0.7985,
+    "brass": 0.7527,
+    "flute": 0.798,
+    "guitar": 0.7094,
+    "keyboard": 0.8198,
+    "mallet": 0.7776,
+    "organ": 0.7554,
+    "reed": 0.7335,
+    "string": 0.9807,
+    "vocal": 0.7131
+  },
+  "per_source_valid_metrics": {
+    "acoustic": {
+      "n_clips": 5124,
+      "top1_acc": 0.846799,
+      "n_instruments": 26,
+      "by_family": {
+        "brass": {
+          "n_clips": 886,
+          "top1_acc": 0.852144
+        },
+        "flute": {
+          "n_clips": 155,
+          "top1_acc": 1.0
+        },
+        "guitar": {
+          "n_clips": 1482,
+          "top1_acc": 0.782051
+        },
+        "keyboard": {
+          "n_clips": 321,
+          "top1_acc": 0.975078
+        },
+        "mallet": {
+          "n_clips": 663,
+          "top1_acc": 0.918552
+        },
+        "reed": {
+          "n_clips": 720,
+          "top1_acc": 0.629167
+        },
+        "string": {
+          "n_clips": 814,
+          "top1_acc": 0.997543
+        },
+        "vocal": {
+          "n_clips": 83,
+          "top1_acc": 1.0
+        }
+      }
+    },
+    "electronic": {
+      "n_clips": 4418,
+      "top1_acc": 0.771616,
+      "n_instruments": 17,
+      "by_family": {
+        "bass": {
+          "n_clips": 470,
+          "top1_acc": 1.0
+        },
+        "guitar": {
+          "n_clips": 599,
+          "top1_acc": 0.457429
+        },
+        "keyboard": {
+          "n_clips": 1751,
+          "top1_acc": 0.935465
+        },
+        "organ": {
+          "n_clips": 1598,
+          "top1_acc": 0.642678
+        }
+      }
+    },
+    "synthetic": {
+      "n_clips": 3136,
+      "top1_acc": 0.658482,
+      "n_instruments": 10,
+      "by_family": {
+        "bass": {
+          "n_clips": 2168,
+          "top1_acc": 0.701568
+        },
+        "flute": {
+          "n_clips": 315,
+          "top1_acc": 0.761905
+        },
+        "keyboard": {
+          "n_clips": 332,
+          "top1_acc": 0.018072
+        },
+        "vocal": {
+          "n_clips": 321,
+          "top1_acc": 0.928349
+        }
+      }
+    }
+  },
+  "per_source_test_metrics": {
+    "acoustic": {
+      "n_clips": 1689,
+      "top1_acc": 0.85968,
+      "n_instruments": 26,
+      "by_family": {
+        "brass": {
+          "n_clips": 269,
+          "top1_acc": 0.791822
+        },
+        "flute": {
+          "n_clips": 55,
+          "top1_acc": 1.0
+        },
+        "guitar": {
+          "n_clips": 481,
+          "top1_acc": 0.804574
+        },
+        "keyboard": {
+          "n_clips": 119,
+          "top1_acc": 0.966387
+        },
+        "mallet": {
+          "n_clips": 202,
+          "top1_acc": 0.960396
+        },
+        "reed": {
+          "n_clips": 235,
+          "top1_acc": 0.685106
+        },
+        "string": {
+          "n_clips": 306,
+          "top1_acc": 0.996732
+        },
+        "vocal": {
+          "n_clips": 22,
+          "top1_acc": 1.0
+        }
+      }
+    },
+    "electronic": {
+      "n_clips": 1372,
+      "top1_acc": 0.773324,
+      "n_instruments": 17,
+      "by_family": {
+        "bass": {
+          "n_clips": 160,
+          "top1_acc": 1.0
+        },
+        "guitar": {
+          "n_clips": 171,
+          "top1_acc": 0.45614
+        },
+        "keyboard": {
+          "n_clips": 539,
+          "top1_acc": 0.948052
+        },
+        "organ": {
+          "n_clips": 502,
+          "top1_acc": 0.621514
+        }
+      }
+    },
+    "synthetic": {
+      "n_clips": 1035,
+      "top1_acc": 0.682126,
+      "n_instruments": 10,
+      "by_family": {
+        "bass": {
+          "n_clips": 683,
+          "top1_acc": 0.717423
+        },
+        "flute": {
+          "n_clips": 125,
+          "top1_acc": 0.824
+        },
+        "keyboard": {
+          "n_clips": 108,
+          "top1_acc": 0.018519
+        },
+        "vocal": {
+          "n_clips": 119,
+          "top1_acc": 0.932773
+        }
+      }
+    }
+  },
+  "temporal_attention_time_centers_sec": [
+    0.0,
+    0.256,
+    0.512,
+    0.768,
+    1.024,
+    1.28,
+    1.536,
+    1.792,
+    2.048,
+    2.304,
+    2.56,
+    2.816,
+    3.072,
+    3.328,
+    3.584,
+    3.84
+  ],
+  "temporal_attention_by_family": {
+    "bass": [
+      0.71758,
+      0.27458,
+      0.00137,
+      0.00067,
+      0.0005,
+      0.00043,
+      0.00037,
+      0.00036,
+      0.00034,
+      0.00043,
+      0.00049,
+      0.00107,
+      0.00164,
+      0.00016,
+      1e-05,
+      0.0
+    ],
+    "brass": [
+      0.92882,
+      0.06734,
+      0.00081,
+      0.00032,
+      0.00022,
+      0.00016,
+      0.00013,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.00012,
+      0.00041,
+      0.001,
+      0.00012,
+      0.00023,
+      1e-05
+    ],
+    "flute": [
+      0.95477,
+      0.01789,
+      0.00632,
+      0.00306,
+      0.00273,
+      0.00276,
+      0.00262,
+      0.00222,
+      0.00206,
+      0.0017,
+      0.00203,
+      0.0014,
+      0.00042,
+      2e-05,
+      0.0,
+      0.0
+    ],
+    "guitar": [
+      0.69213,
+      0.30441,
+      0.00052,
+      0.00042,
+      0.00023,
+      0.00011,
+      6e-05,
+      0.0001,
+      4e-05,
+      4e-05,
+      8e-05,
+      0.00064,
+      0.00065,
+      0.00053,
+      3e-05,
+      0.0
+    ],
+    "keyboard": [
+      0.7074,
+      0.2914,
+      0.00058,
+      0.0001,
+      0.00011,
+      0.00015,
+      5e-05,
+      1e-05,
+      1e-05,
+      1e-05,
+      1e-05,
+      3e-05,
+      0.00012,
+      2e-05,
+      0.0,
+      0.0
+    ],
+    "mallet": [
+      0.66656,
+      0.33296,
+      0.00032,
+      2e-05,
+      1e-05,
+      1e-05,
+      1e-05,
+      1e-05,
+      1e-05,
+      1e-05,
+      1e-05,
+      1e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      0.0
+    ],
+    "organ": [
+      0.76166,
+      0.211,
+      0.00317,
+      0.00282,
+      0.00223,
+      0.00186,
+      0.00151,
+      0.00145,
+      0.00132,
+      0.00117,
+      0.00136,
+      0.00176,
+      0.00491,
+      0.00371,
+      5e-05,
+      2e-05
+    ],
+    "reed": [
+      0.90888,
+      0.08065,
+      0.00368,
+      0.00195,
+      0.00101,
+      0.0007,
+      0.00053,
+      0.00044,
+      0.00035,
+      0.0003,
+      0.0004,
+      0.00098,
+      9e-05,
+      4e-05,
+      0.0,
+      0.0
+    ],
+    "string": [
+      0.51625,
+      0.14415,
+      0.00877,
+      0.00607,
+      0.00526,
+      0.0051,
+      0.00503,
+      0.00497,
+      0.00484,
+      0.00498,
+      0.00525,
+      0.00946,
+      0.18313,
+      0.09672,
+      2e-05,
+      0.0
+    ],
+    "vocal": [
+      0.91819,
+      0.04286,
+      0.00808,
+      0.0056,
+      0.00414,
+      0.00255,
+      0.00255,
+      0.00209,
+      0.00219,
+      0.00171,
+      0.00205,
+      0.00191,
+      0.0031,
+      0.00256,
+      0.00033,
+      8e-05
+    ]
+  },
+  "baseline_comparison": {
+    "seed": 42,
+    "train_clips": 20000,
+    "valid_clips": 12678,
+    "test_clips": 4096,
+    "elapsed_sec": 105.83,
+    "baselines": {
+      "uniform_random_guessing": {
+        "family": "Analytical Reference",
+        "input_features": "None (uniform 1/10 prior)",
+        "valid": {
+          "n_clips": 12678,
+          "top1_acc": 0.1,
+          "balanced_acc": 0.1,
+          "macro_f1": 0.09058458858550333
+        },
+        "test": {
+          "n_clips": 4096,
+          "top1_acc": 0.1,
+          "balanced_acc": 0.1,
+          "macro_f1": 0.09139343399084136
+        }
+      },
+      "logreg_pooled_mel": {
+        "family": "Classical Linear Model (StandardScaler + Multinomial LogisticRegression)",
+        "input_features": "256-D [temporal_mean(128), temporal_std(128)] peak-norm Log-Mel",
+        "train_clips": 20000,
+        "fit_sec": 27.04,
+        "n_iter": 610,
+        "max_iter": 2000,
+        "converged": true,
+        "valid": {
+          "n_clips": 12678,
+          "top1_acc": 0.4137087868749014,
+          "balanced_acc": 0.443497518077825,
+          "macro_f1": 0.4019527928130141,
+          "weighted_f1": 0.42454250368757135,
+          "iid_binomial_se": 0.004373999121872519,
+          "iid_binomial_95ci": [
+            0.40513590612762146,
+            0.4222816676221814
+          ],
+          "n_instruments": 53,
+          "macro_instrument_acc": 0.4459679406545791,
+          "instrument_acc_std": 0.31595276755835755,
+          "instrument_acc_min": 0.0,
+          "instrument_acc_max": 1.0,
+          "cluster_bootstrap_resamples": 10000,
+          "cluster_bootstrap_95ci": {
+            "top1_acc": [
+              0.33125308382503044,
+              0.5011480328870279
+            ],
+            "balanced_acc": [
+              0.35955492831185765,
+              0.548157365366511
+            ],
+            "macro_f1": [
+              0.31213555632376205,
+              0.4799336134545839
+            ]
+          },
+          "stratified_cluster_bootstrap_95ci": {
+            "top1_acc": [
+              0.33430912300633736,
+              0.4962516823456198
+            ],
+            "balanced_acc": [
+              0.37147745480476213,
+              0.5380132687026083
+            ],
+            "macro_f1": [
+              0.3248848104764681,
+              0.47720204105362884
+            ]
+          }
+        },
+        "test": {
+          "n_clips": 4096,
+          "top1_acc": 0.4208984375,
+          "balanced_acc": 0.44179201085658965,
+          "macro_f1": 0.4055115801392752,
+          "weighted_f1": 0.43243411571009654,
+          "iid_binomial_se": 0.007714113973554381,
+          "iid_binomial_95ci": [
+            0.4057790519391962,
+            0.4360178230608038
+          ],
+          "n_instruments": 53,
+          "macro_instrument_acc": 0.45928277916173077,
+          "instrument_acc_std": 0.32136694556274337,
+          "instrument_acc_min": 0.0,
+          "instrument_acc_max": 1.0,
+          "cluster_bootstrap_resamples": 10000,
+          "cluster_bootstrap_95ci": {
+            "top1_acc": [
+              0.3391798069706364,
+              0.5067719601148398
+            ],
+            "balanced_acc": [
+              0.35926912967998736,
+              0.5519925480315774
+            ],
+            "macro_f1": [
+              0.31506346048986733,
+              0.48481020264836444
+            ]
+          },
+          "stratified_cluster_bootstrap_95ci": {
+            "top1_acc": [
+              0.34210526315789475,
+              0.5033771890652128
+            ],
+            "balanced_acc": [
+              0.3729968292969212,
+              0.5414965620129943
+            ],
+            "macro_f1": [
+              0.32650333423766736,
+              0.4818175023829894
+            ]
+          }
+        },
+        "paired_ensemble_minus_baseline": {
+          "valid": {
+            "n_instruments": 53,
+            "n_resamples": 10000,
+            "top1_acc_diff": 0.3603091970342325,
+            "top1_acc_diff_95ci": [
+              0.26985001814270393,
+              0.45172759750183217
+            ],
+            "prob_a_gt_b_top1": 1.0,
+            "macro_f1_diff": 0.3700090590351933,
+            "macro_f1_diff_95ci": [
+              0.279761982619127,
+              0.453468248906891
+            ],
+            "prob_a_gt_b_macro_f1": 1.0,
+            "stratified_top1_acc_diff_95ci": [
+              0.27504031825921404,
+              0.4409989257719705
+            ],
+            "stratified_prob_a_gt_b_top1": 1.0,
+            "stratified_macro_f1_diff_95ci": [
+              0.29705882468965267,
+              0.4475982513590158
+            ],
+            "stratified_prob_a_gt_b_macro_f1": 1.0
+          },
+          "test": {
+            "n_instruments": 53,
+            "n_resamples": 10000,
+            "top1_acc_diff": 0.364990234375,
+            "top1_acc_diff_95ci": [
+              0.2749023275133068,
+              0.45591946130854977
+            ],
+            "prob_a_gt_b_top1": 1.0,
+            "macro_f1_diff": 0.3783597835309433,
+            "macro_f1_diff_95ci": [
+              0.27961248129757343,
+              0.4601359690067361
+            ],
+            "prob_a_gt_b_macro_f1": 1.0,
+            "stratified_top1_acc_diff_95ci": [
+              0.2809708984059041,
+              0.4464819549801473
+            ],
+            "stratified_prob_a_gt_b_top1": 1.0,
+            "stratified_macro_f1_diff_95ci": [
+              0.2986656333647867,
+              0.4548665336317833
+            ],
+            "stratified_prob_a_gt_b_macro_f1": 1.0
+          }
+        }
+      },
+      "mlp_pooled_mel": {
+        "family": "Shallow Neural Network (StandardScaler + 2-Layer MLP [256, 128])",
+        "input_features": "256-D [temporal_mean(128), temporal_std(128)] peak-norm Log-Mel",
+        "train_clips": 20000,
+        "fit_sec": 68.55,
+        "n_iter": 37,
+        "max_iter": 100,
+        "converged": true,
+        "valid": {
+          "n_clips": 12678,
+          "top1_acc": 0.5946521533364884,
+          "balanced_acc": 0.6155741809170248,
+          "macro_f1": 0.5911240150593391,
+          "weighted_f1": 0.597104108626257,
+          "iid_binomial_se": 0.004360337032118265,
+          "iid_binomial_95ci": [
+            0.5861060497930802,
+            0.6031982568798965
+          ],
+          "n_instruments": 53,
+          "macro_instrument_acc": 0.6345236477654086,
+          "instrument_acc_std": 0.32520366997978856,
+          "instrument_acc_min": 0.0,
+          "instrument_acc_max": 1.0,
+          "cluster_bootstrap_resamples": 10000,
+          "cluster_bootstrap_95ci": {
+            "top1_acc": [
+              0.5026380381222114,
+              0.6859646208585876
+            ],
+            "balanced_acc": [
+              0.5362181656395263,
+              0.7187027382117145
+            ],
+            "macro_f1": [
+              0.48385667337188987,
+              0.6804754718661307
+            ]
+          },
+          "stratified_cluster_bootstrap_95ci": {
+            "top1_acc": [
+              0.5049194178228602,
+              0.684392811167454
+            ],
+            "balanced_acc": [
+              0.5480131545415641,
+              0.7099873599845901
+            ],
+            "macro_f1": [
+              0.5009291922237771,
+              0.6802576042117994
+            ]
+          }
+        },
+        "test": {
+          "n_clips": 4096,
+          "top1_acc": 0.598876953125,
+          "balanced_acc": 0.6216365319519974,
+          "macro_f1": 0.600486313766462,
+          "weighted_f1": 0.6024381358225168,
+          "iid_binomial_se": 0.007658216395131906,
+          "iid_binomial_95ci": [
+            0.5838671248047274,
+            0.6138867814452726
+          ],
+          "n_instruments": 53,
+          "macro_instrument_acc": 0.6420473485491386,
+          "instrument_acc_std": 0.32902131818835095,
+          "instrument_acc_min": 0.0,
+          "instrument_acc_max": 1.0,
+          "cluster_bootstrap_resamples": 10000,
+          "cluster_bootstrap_95ci": {
+            "top1_acc": [
+              0.5088352526695701,
+              0.6889014736440809
+            ],
+            "balanced_acc": [
+              0.5441026488971372,
+              0.7259680170238973
+            ],
+            "macro_f1": [
+              0.4925991472340241,
+              0.6881671621114476
+            ]
+          },
+          "stratified_cluster_bootstrap_95ci": {
+            "top1_acc": [
+              0.5127401283007771,
+              0.6873434843380097
+            ],
+            "balanced_acc": [
+              0.5552491501737573,
+              0.7168979328639465
+            ],
+            "macro_f1": [
+              0.5093133538092813,
+              0.6873402410291358
+            ]
+          }
+        },
+        "paired_ensemble_minus_baseline": {
+          "valid": {
+            "n_instruments": 53,
+            "n_resamples": 10000,
+            "top1_acc_diff": 0.17936583057264555,
+            "top1_acc_diff_95ci": [
+              0.10824843251086255,
+              0.2518997037443284
+            ],
+            "prob_a_gt_b_top1": 1.0,
+            "macro_f1_diff": 0.18083783678886833,
+            "macro_f1_diff_95ci": [
+              0.11798680415103602,
+              0.24457028001772066
+            ],
+            "prob_a_gt_b_macro_f1": 1.0,
+            "stratified_top1_acc_diff_95ci": [
+              0.10879232572790956,
+              0.2482184502835311
+            ],
+            "stratified_prob_a_gt_b_top1": 1.0,
+            "stratified_macro_f1_diff_95ci": [
+              0.12540153671146112,
+              0.23588750162482758
+            ],
+            "stratified_prob_a_gt_b_macro_f1": 1.0
+          },
+          "test": {
+            "n_instruments": 53,
+            "n_resamples": 10000,
+            "top1_acc_diff": 0.18701171875,
+            "top1_acc_diff_95ci": [
+              0.11500723473001752,
+              0.260181924403395
+            ],
+            "prob_a_gt_b_top1": 1.0,
+            "macro_f1_diff": 0.18338504990375648,
+            "macro_f1_diff_95ci": [
+              0.11533445645720991,
+              0.24691734612722066
+            ],
+            "prob_a_gt_b_macro_f1": 1.0,
+            "stratified_top1_acc_diff_95ci": [
+              0.11568619839240045,
+              0.2566148711229805
+            ],
+            "stratified_prob_a_gt_b_top1": 1.0,
+            "stratified_macro_f1_diff_95ci": [
+              0.12362540449824119,
+              0.23943965292047173
+            ],
+            "stratified_prob_a_gt_b_macro_f1": 1.0
+          }
+        }
+      }
+    },
+    "reference_comparators": {
+      "literature_ramires_serra_2019": {
+        "description": "Audio-Effects Augmented CNN (Ramires & Serra, 2019; trained/evaluated over 11 families incl. synth_lead on 578k augmented clips \u2014 not strictly 10-way restricted)",
+        "reported_test_top1_acc": 0.747
+      },
+      "literature_grollmisch_cano_2021_sup_20pct": {
+        "description": "Supervised CNN420 (20% class-balanced subset \u2248 17.6k clips; Grollmisch & Cano, 2021)",
+        "reported_test_top1_acc": 0.752
+      },
+      "literature_grollmisch_cano_2021_sup_full": {
+        "description": "Supervised CNN420 (Full 284k active clips; Grollmisch & Cano, 2021)",
+        "reported_test_top1_acc": 0.771
+      },
+      "literature_grollmisch_cano_2021_fixmatch": {
+        "description": "FixMatch SSL CNN420 (17.6k labeled + 284k unlabeled; Grollmisch & Cano, 2021)",
+        "reported_test_top1_acc": 0.774
+      }
+    }
+  }
+}
