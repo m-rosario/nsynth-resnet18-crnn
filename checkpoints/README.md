@@ -8,10 +8,10 @@ checkpoints/nsynth_resnet18_crnn_best.pt
 
 ## Direct Pre-Trained Model Download Link
 
-* **Direct Download (Google Drive, web browser):** [Download `nsynth_resnet18_crnn_best.pt` (`158.8 MiB`)](https://drive.google.com/uc?export=download&id=1HydQG7xuQG_vikqXVqua_fj5ATQUjfus)
+* **Direct Download (Google Drive, web browser):** [Download `nsynth_resnet18_crnn_best.pt` (`158.8 MiB`)](https://drive.google.com/uc?export=download&id=14oHs_jf9YwRnmCIrF-z3lL3XrmXxMiWG)
 * **CLI Download via `gdown` (installed via `requirements.txt`):**
   ```bash
-  gdown 1HydQG7xuQG_vikqXVqua_fj5ATQUjfus -O checkpoints/nsynth_resnet18_crnn_best.pt
+  gdown 14oHs_jf9YwRnmCIrF-z3lL3XrmXxMiWG -O checkpoints/nsynth_resnet18_crnn_best.pt
   ```
   *(Note: Avoid direct `curl`/`wget` on >100 MB Google Drive links, as Drive serves an HTML virus-scan warning page instead of the binary checkpoint; `gdown` handles confirmation automatically.)*
 
