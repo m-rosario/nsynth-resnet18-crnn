@@ -3,7 +3,7 @@
   "train_clips": 20000,
   "valid_clips": 12678,
   "test_clips": 4096,
-  "elapsed_sec": 105.83,
+  "elapsed_sec": 105.59,
   "baselines": {
     "uniform_random_guessing": {
       "family": "Analytical Reference",
@@ -25,7 +25,7 @@
       "family": "Classical Linear Model (StandardScaler + Multinomial LogisticRegression)",
       "input_features": "256-D [temporal_mean(128), temporal_std(128)] peak-norm Log-Mel",
       "train_clips": 20000,
-      "fit_sec": 27.04,
+      "fit_sec": 27.0,
       "n_iter": 610,
       "max_iter": 2000,
       "converged": true,
@@ -125,52 +125,52 @@
         "valid": {
           "n_instruments": 53,
           "n_resamples": 10000,
-          "top1_acc_diff": 0.3603091970342325,
+          "top1_acc_diff": 0.37545354156807065,
           "top1_acc_diff_95ci": [
-            0.26985001814270393,
-            0.45172759750183217
+            0.28633183632735987,
+            0.4651166588805457
           ],
           "prob_a_gt_b_top1": 1.0,
-          "macro_f1_diff": 0.3700090590351933,
+          "macro_f1_diff": 0.38524391707020034,
           "macro_f1_diff_95ci": [
-            0.279761982619127,
-            0.453468248906891
+            0.29505248053415817,
+            0.46919541147759647
           ],
           "prob_a_gt_b_macro_f1": 1.0,
           "stratified_top1_acc_diff_95ci": [
-            0.27504031825921404,
-            0.4409989257719705
+            0.2937371901295697,
+            0.4534375927136607
           ],
           "stratified_prob_a_gt_b_top1": 1.0,
           "stratified_macro_f1_diff_95ci": [
-            0.29705882468965267,
-            0.4475982513590158
+            0.31343276020231026,
+            0.4621482705720407
           ],
           "stratified_prob_a_gt_b_macro_f1": 1.0
         },
         "test": {
           "n_instruments": 53,
           "n_resamples": 10000,
-          "top1_acc_diff": 0.364990234375,
+          "top1_acc_diff": 0.381591796875,
           "top1_acc_diff_95ci": [
-            0.2749023275133068,
-            0.45591946130854977
+            0.29318484556518976,
+            0.47058823529411764
           ],
           "prob_a_gt_b_top1": 1.0,
-          "macro_f1_diff": 0.3783597835309433,
+          "macro_f1_diff": 0.395491009563162,
           "macro_f1_diff_95ci": [
-            0.27961248129757343,
-            0.4601359690067361
+            0.2985812917838807,
+            0.47673204630564564
           ],
           "prob_a_gt_b_macro_f1": 1.0,
           "stratified_top1_acc_diff_95ci": [
-            0.2809708984059041,
-            0.4464819549801473
+            0.29961701238391986,
+            0.460648194581079
           ],
           "stratified_prob_a_gt_b_top1": 1.0,
           "stratified_macro_f1_diff_95ci": [
-            0.2986656333647867,
-            0.4548665336317833
+            0.3176601072952628,
+            0.4700097735615415
           ],
           "stratified_prob_a_gt_b_macro_f1": 1.0
         }
@@ -180,7 +180,7 @@
       "family": "Shallow Neural Network (StandardScaler + 2-Layer MLP [256, 128])",
       "input_features": "256-D [temporal_mean(128), temporal_std(128)] peak-norm Log-Mel",
       "train_clips": 20000,
-      "fit_sec": 68.55,
+      "fit_sec": 68.33,
       "n_iter": 37,
       "max_iter": 100,
       "converged": true,
@@ -280,52 +280,52 @@
         "valid": {
           "n_instruments": 53,
           "n_resamples": 10000,
-          "top1_acc_diff": 0.17936583057264555,
+          "top1_acc_diff": 0.19451017510648372,
           "top1_acc_diff_95ci": [
-            0.10824843251086255,
-            0.2518997037443284
+            0.12774944134336932,
+            0.2638605436566979
           ],
           "prob_a_gt_b_top1": 1.0,
-          "macro_f1_diff": 0.18083783678886833,
+          "macro_f1_diff": 0.19607269482387535,
           "macro_f1_diff_95ci": [
-            0.11798680415103602,
-            0.24457028001772066
+            0.13500596327200676,
+            0.2581460416359316
           ],
           "prob_a_gt_b_macro_f1": 1.0,
           "stratified_top1_acc_diff_95ci": [
-            0.10879232572790956,
-            0.2482184502835311
+            0.12802438790445342,
+            0.2589317297658052
           ],
           "stratified_prob_a_gt_b_top1": 1.0,
           "stratified_macro_f1_diff_95ci": [
-            0.12540153671146112,
-            0.23588750162482758
+            0.14212201551803297,
+            0.2503507548158413
           ],
           "stratified_prob_a_gt_b_macro_f1": 1.0
         },
         "test": {
           "n_instruments": 53,
           "n_resamples": 10000,
-          "top1_acc_diff": 0.18701171875,
+          "top1_acc_diff": 0.20361328125,
           "top1_acc_diff_95ci": [
-            0.11500723473001752,
-            0.260181924403395
+            0.13651186691309017,
+            0.27320226370256046
           ],
           "prob_a_gt_b_top1": 1.0,
-          "macro_f1_diff": 0.18338504990375648,
+          "macro_f1_diff": 0.2005162759359752,
           "macro_f1_diff_95ci": [
-            0.11533445645720991,
-            0.24691734612722066
+            0.1369201635094002,
+            0.2612746885362595
           ],
           "prob_a_gt_b_macro_f1": 1.0,
           "stratified_top1_acc_diff_95ci": [
-            0.11568619839240045,
-            0.2566148711229805
+            0.13625538555054326,
+            0.26944612661595957
           ],
           "stratified_prob_a_gt_b_top1": 1.0,
           "stratified_macro_f1_diff_95ci": [
-            0.12362540449824119,
-            0.23943965292047173
+            0.14320419655222283,
+            0.25371054123951436
           ],
           "stratified_prob_a_gt_b_macro_f1": 1.0
         }
