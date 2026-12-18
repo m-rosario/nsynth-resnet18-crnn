@@ -509,7 +509,7 @@
     "train_clips": 20000,
     "valid_clips": 12678,
     "test_clips": 4096,
-    "elapsed_sec": 105.59,
+    "elapsed_sec": 104.99,
     "baselines": {
       "uniform_random_guessing": {
         "family": "Analytical Reference",
@@ -531,7 +531,7 @@
         "family": "Classical Linear Model (StandardScaler + Multinomial LogisticRegression)",
         "input_features": "256-D [temporal_mean(128), temporal_std(128)] peak-norm Log-Mel",
         "train_clips": 20000,
-        "fit_sec": 27.0,
+        "fit_sec": 26.84,
         "n_iter": 610,
         "max_iter": 2000,
         "converged": true,
@@ -686,7 +686,7 @@
         "family": "Shallow Neural Network (StandardScaler + 2-Layer MLP [256, 128])",
         "input_features": "256-D [temporal_mean(128), temporal_std(128)] peak-norm Log-Mel",
         "train_clips": 20000,
-        "fit_sec": 68.33,
+        "fit_sec": 67.56,
         "n_iter": 37,
         "max_iter": 100,
         "converged": true,
@@ -836,24 +836,6 @@
             "stratified_prob_a_gt_b_macro_f1": 1.0
           }
         }
-      }
-    },
-    "reference_comparators": {
-      "literature_ramires_serra_2019": {
-        "description": "Audio-Effects Augmented CNN (Ramires & Serra, 2019; trained/evaluated over 11 families incl. synth_lead on 578k augmented clips \u2014 not strictly 10-way restricted)",
-        "reported_test_top1_acc": 0.747
-      },
-      "literature_grollmisch_cano_2021_sup_20pct": {
-        "description": "Supervised CNN420 (20% class-balanced subset \u2248 17.6k clips; Grollmisch & Cano, 2021)",
-        "reported_test_top1_acc": 0.752
-      },
-      "literature_grollmisch_cano_2021_sup_full": {
-        "description": "Supervised CNN420 (Full 284k active clips; Grollmisch & Cano, 2021)",
-        "reported_test_top1_acc": 0.771
-      },
-      "literature_grollmisch_cano_2021_fixmatch": {
-        "description": "FixMatch SSL CNN420 (17.6k labeled + 284k unlabeled; Grollmisch & Cano, 2021)",
-        "reported_test_top1_acc": 0.774
       }
     }
   }

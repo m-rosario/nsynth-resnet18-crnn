@@ -51,7 +51,7 @@ NUM_CLASSES = len(ACTIVE_FAMILIES)
 FAMILY_TO_IDX: Dict[str, int] = {fam: idx for idx, fam in enumerate(ACTIVE_FAMILIES)}
 PRACTICAL_TARGET_ACCURACY = 0.70   # 70.0% practical unseen-instrument bar
 PRACTICAL_TARGET_MACRO_F1 = 0.68   # 0.68 Macro F1 practical target
-TARGET_TEST_ACCURACY = 0.78        # 78.0% Top-1 Held-Out Test Accuracy stretch target (literature parity)
+TARGET_TEST_ACCURACY = 0.78        # 78.0% Top-1 Held-Out Test Accuracy stretch target
 
 # Audio & Log-Mel spectrogram parameters (4.0 s @ 16 kHz -> 64,000 samples -> 128 x 126)
 SAMPLE_RATE = 16000

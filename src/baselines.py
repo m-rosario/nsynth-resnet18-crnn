@@ -495,27 +495,6 @@ def run_classical_baselines(
         "test_clips": int(len(y_te)),
         "elapsed_sec": round(float(time.perf_counter() - t0), 2),
         "baselines": models,
-        "reference_comparators": {
-            "literature_ramires_serra_2019": {
-                "description": (
-                    "Audio-Effects Augmented CNN (Ramires & Serra, 2019; trained/evaluated over 11 families "
-                    "incl. synth_lead on 578k augmented clips — not strictly 10-way restricted)"
-                ),
-                "reported_test_top1_acc": 0.747,
-            },
-            "literature_grollmisch_cano_2021_sup_20pct": {
-                "description": "Supervised CNN420 (20% class-balanced subset ≈ 17.6k clips; Grollmisch & Cano, 2021)",
-                "reported_test_top1_acc": 0.752,
-            },
-            "literature_grollmisch_cano_2021_sup_full": {
-                "description": "Supervised CNN420 (Full 284k active clips; Grollmisch & Cano, 2021)",
-                "reported_test_top1_acc": 0.771,
-            },
-            "literature_grollmisch_cano_2021_fixmatch": {
-                "description": "FixMatch SSL CNN420 (17.6k labeled + 284k unlabeled; Grollmisch & Cano, 2021)",
-                "reported_test_top1_acc": 0.774,
-            },
-        },
     }
 
     if out_path is not None:

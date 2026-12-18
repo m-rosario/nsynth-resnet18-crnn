@@ -37,10 +37,10 @@ Committed artifacts vs. runtime-generated / ignored files (`.gitignore` unignore
 ```text
 ├── .gitattributes                         # Cross-platform LF line-ending normalization for text/code/CSV/notebook files
 ├── .gitignore                             # Ignore caches, checkpoints, and runtime demo outputs while tracking 10 benchmark files
-├── README.md                              # Setup, usage, expected output, baselines & error analysis
+├── README.md                              # Setup, usage, expected output & baselines
 ├── requirements.txt                       # Bounded Python dependencies (torch, scipy, scikit-learn, pytest, gdown, etc.)
 ├── config.py                              # Centralized config constants + validated frozen DSPConfig / ModelConfig dataclasses
-├── nsynth_resnet18_crnn.ipynb             # End-to-end training/eval & baseline notebook (14 cells, TRAIN_FROM_SCRATCH & RUN_BASELINES toggles)
+├── nsynth_resnet18_crnn.ipynb             # End-to-end training/eval & baseline notebook (13 cells, TRAIN_FROM_SCRATCH & RUN_BASELINES toggles)
 ├── src/
 │   ├── __init__.py                        # Package exports (AcousticCoordinateTransform, ResNet18CRNN, ResNet18CRNNEnsemble)
 │   ├── main.py                            # CLI entry point (--eval-only, --run-baselines, --clean-bn-mode)

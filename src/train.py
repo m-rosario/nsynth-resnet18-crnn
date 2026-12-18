@@ -565,8 +565,8 @@ def _maybe_recalibrate_clean_bn(
     """Computes exact unaugmented BatchNorm population stats under mode ('off'|'unconditional'|'val_gated').
 
     Empirical note: on the locked 3-estimator NSynth benchmark run, ``val_gated`` accepted
-    clean-BN updates for Estimators 1 & 2  and rejected Estimator 3. Use ``--clean-bn-mode off`` when
-     skipping the post-training topological calibration pass is preferred for faster turnaround.
+    clean-BN updates for Estimators 1 & 2 and rejected Estimator 3. Use ``--clean-bn-mode off`` when
+    skipping the post-training topological calibration pass is preferred for faster turnaround.
     """
     _ = use_amp  # Run BN calibration and validation check in FP32 for CPU/GPU reproducibility
     raw_loss, raw_acc, raw_f1 = raw_val_metrics
