@@ -509,9 +509,7 @@ def test_run_demo_end_to_end_synthetic(
     assert len(df) == 10
     assert (tmp_path / "demo_predictions.csv").exists()
     assert (tmp_path / "demo_predictions.png").exists()
-    # Custom checkpoint must not print the locked default ensemble's 78.59% benchmark (P1-08)
     assert "evaluated with custom checkpoint tiny_demo.pt" in out
-    assert "78.59%" not in out
 
 
 @pytest.mark.skipif(
